@@ -4,6 +4,18 @@ New capabilities and meaningful improvements to Fiwano, newest first. Follow new
 
 > **How we ship.** Fiwano has no version numbers. The API contract is `v1`, and it has been stable since the public launch in March 2026. Every change is additive: new endpoints, new optional fields and parameters, new webhook event types. Existing fields keep their names, types and meaning, and new webhook events are never enabled on your channels without your action. Your integration only needs to ignore fields and event types it does not know. If a breaking change ever becomes unavoidable, it ships as a new API version alongside `v1`, announced here and by email in advance, and `v1` keeps working.
 
+## 8 December 2026
+
+### Improved: Clearer connection errors
+
+When a channel connection does not complete, the portal and the API now report the reason more clearly, including errors returned by Meta, and say what to do next. Connecting WhatsApp in the portal has also become simpler and clearer. [Docs: Channels](https://fiwano.com/documentation/channels#connecting-via-api)
+
+## 5 December 2026
+
+### Improved: WhatsApp number registration
+
+When a new WhatsApp number is connected, Fiwano registers it on the WhatsApp Business Platform as the last step of the connection. If Meta does not accept the registration — for example, because the number already has a two-step verification PIN — the number can now be registered again without reconnecting: with **Register number** on the channel page in the portal, or with `POST /api/v1/channels/{channel_id}/register`, passing the number's PIN when Meta asks for it. [Docs: Channels](https://fiwano.com/documentation/channels#registering-a-whatsapp-number)
+
 ## 26 November 2026
 
 ### New: Prepaid subscriptions
