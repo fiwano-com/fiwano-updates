@@ -4,6 +4,12 @@ New capabilities and meaningful improvements to Fiwano, newest first. Follow new
 
 > **How we ship.** Fiwano has no version numbers. The API contract is `v1`, and it has been stable since the public launch in March 2026. Every change is additive: new endpoints, new optional fields and parameters, new webhook event types. Existing fields keep their names, types and meaning, and new webhook events are never enabled on your channels without your action. Your integration only needs to ignore fields and event types it does not know. If a breaking change ever becomes unavoidable, it ships as a new API version alongside `v1`, announced here and by email in advance, and `v1` keeps working.
 
+## 17 December 2026
+
+### New: Read receipts and typing indicator
+
+`POST /api/v1/messages/mark-read` marks a conversation read up to an incoming message and, with `typing: true`, briefly shows "typing…". While an AI agent or an operator prepares the answer, the user sees that the message was read and a reply is on its way. The request is the same on WhatsApp, Instagram and Messenger: pass `data.from` and `data.message_id` of the `message.received` webhook unchanged. On WhatsApp the message and every earlier one get blue ticks; on Instagram and Messenger the conversation is marked "Seen". It is not a message: nothing is retried and no status webhooks follow. Available on Pro. [Docs: Sending Messages](https://fiwano.com/documentation/sending-messages#read-and-typing)
+
 ## 8 December 2026
 
 ### Improved: Clearer connection errors
