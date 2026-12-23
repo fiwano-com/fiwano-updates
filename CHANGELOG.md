@@ -4,6 +4,14 @@ New capabilities and meaningful improvements to Fiwano, newest first. Follow new
 
 > **How we ship.** Fiwano has no version numbers. The API contract is `v1`, and it has been stable since the public launch in March 2026. Every change is additive: new endpoints, new optional fields and parameters, new webhook event types. Existing fields keep their names, types and meaning, and new webhook events are never enabled on your channels without your action. Your integration only needs to ignore fields and event types it does not know. If a breaking change ever becomes unavoidable, it ships as a new API version alongside `v1`, announced here and by email in advance, and `v1` keeps working.
 
+## 23 December 2026
+
+### New: WhatsApp user IDs
+
+WhatsApp is rolling out usernames. When a user turns one on and has not been in touch with your number recently, WhatsApp does not share their phone number — only a WhatsApp user ID such as `US.12345678901234567890`. Messages from such users arrive with this ID in `data.from`, and their echoes and delivery statuses carry it in `data.recipient`. To reply, pass the ID as `recipient` to any send endpoint, just like a phone number. Every webhook event also gets `data.user_id`: the WhatsApp user ID on WhatsApp, the IGSID or PSID on Instagram and Messenger. Nothing changes for users whose phone number WhatsApp shares.
+
+What to do: keep replying to `data.from`, and store `data.user_id` next to the phone number of each WhatsApp contact. While phone numbers are still visible, this links each number to its user ID, so when the same person later writes without a phone number, you find their conversation by `user_id`. If your code checks that `data.from` is a phone number, also accept a user ID: it starts with a two-letter country code and a period. Authentication templates still need the phone number. [Docs: Receiving Messages](https://fiwano.com/documentation/webhooks#user-identifiers)
+
 ## 17 December 2026
 
 ### New: Read receipts and typing indicator
